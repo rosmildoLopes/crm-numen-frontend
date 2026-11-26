@@ -1,0 +1,4 @@
+"use client";
+import {useEffect,useState} from 'react';import {request} from '@/lib/api';
+type Event={id:number;kind:string;recipient:string;status:string;subject:string};
+export default function Events(){const [items,setItems]=useState<Event[]>([]),[error,setError]=useState('');useEffect(()=>{request<Event[]>('/api/outbox').then(setItems).catch(e=>setError(e.message))},[]);return <section><h1 className="text-3xl font-bold mb-2">Eventos</h1><p className="text-slate-500 mb-6">Últimos 100 registros. Un evento en cola no acredita envío ni matrícula en Campus.</p>{error&&<p role="alert">{error}</p>}<div className="space-y-3">{items.map(x=><article className="card" key={x.id}><h2 className="font-bold">#{x.id} · {x.kind}</h2><p>{x.recipient} · {x.subject}</p><p>Estado: {x.status}</p></article>)}</div></section>}

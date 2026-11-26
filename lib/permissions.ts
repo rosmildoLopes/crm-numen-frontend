@@ -1,0 +1,1 @@
+export function allowed(permissions:string[],value:string){return permissions.includes('*')||permissions.includes(value)||(value==='leads.read'&&(permissions.includes('leads.manage')||permissions.includes('leads.own')));}
