@@ -1,0 +1,12 @@
+"use client";
+import {useCallback,useEffect,useState} from 'react';
+import {request} from '@/lib/api';
+type Status={version:string;demo_mode:boolean;checks:{key:string;label:string;status:string;detail:string}[];counts:Record<string,number>;unassigned_leads:number;overdue_tasks:number};
+const labels:Record<string,string>={ok:'Disponible',active:'Activo',warning:'Revisar',pending:'Pendiente',disabled:'Desactivado'};
+const counts:Record<string,string>={users:'Usuarios',courses:'Cursos',leads:'Leads',commercial_tasks:'Tareas'};
+export default function OperationalStatus(){
+ const [data,setData]=useState<Status|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+ const load=useCallback(async()=>{setBusy(true);setError('');try{setData(await request<Status>('/api/operations/status'));}catch(e){setError((e as Error).message);}finally{setBusy(false);}},[]);
+ useEffect(()=>{load();},[load]);
+ return <section><div className="flex flex-wrap justify-between gap-3 mb-6"><div><h1 className="text-3xl font-bold">Estado del sistema</h1><p className="text-slate-500 mt-2">Revisión de configuración y pendientes operativos. Esta consulta no ejecuta envíos.</p></div><button className="btn-secondary" disabled={busy} onClick={load}>{busy?'Revisando…':'Actualizar'}</button></div>{error&&<p role="alert" className="text-red-700 mb-4">{error}</p>}{data&&<><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">{Object.entries(data.counts).map(([key,count])=><div className="card" key={key}><p className="text-slate-500">{counts[key]||key}</p><p className="text-3xl font-bold">{count}</p></div>)}</div><p className="mb-6">Leads activos sin asignar: <b>{data.unassigned_leads}</b> · Tareas vencidas: <b>{data.overdue_tasks}</b></p><div className="space-y-3">{data.checks.map(c=><article className="card flex flex-wrap justify-between gap-3" key={c.key}><div><h2 className="font-bold">{c.label}</h2><p className="text-slate-500 mt-1">{c.detail}</p></div><span className={`text-sm font-bold ${c.status==='ok'?'text-green-700':c.status==='warning'?'text-red-700':'text-amber-800'}`}>{labels[c.status]||c.status}</span></article>)}</div><div className="card mt-6"><h2 className="font-bold">Copias de seguridad</h2><p className="mt-2 text-slate-500">La herramienta de mantenimiento permite crear una copia consistente, verificar su integridad y probar una restauración en un archivo separado. La programación y la conservación de copias fuera del servicio deben configurarse por separado.</p></div></>}</section>;
+}
