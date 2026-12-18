@@ -22,7 +22,8 @@ export type Contact={id:number;actor_id:number;channel:string;outcome:string;det
 
 export type Cohort={id:number;course_id:number;name:string;schedule:string;starts_on:string|null;active:boolean};
 export type SaleDetails={document_number:string|null;enrollment_email:string|null;has_registration_fee:boolean|null;registration_fee:string|null;payment_method:'debit'|'credit'|'transfer'|null;installments:3|6|12|null;cohort_id:number|null;cohort_name:string;enrolled_on:string|null};
-export type Sale={currency:string;id:number;lead_id:number;course_id:number;amount:string;payment_reference:string;status:string;details:SaleDetails|null};
+export type CampusEnrollment={status:string;email:string;campus_course_id:number|null;attempts:number;error:string;campus_user_id:number|null;campus_enrollment_id:number|null;student_created:boolean;synced_at:string|null};
+export type Sale={campus_enrollment:CampusEnrollment|null;currency:string;id:number;lead_id:number;course_id:number;amount:string;payment_reference:string;status:string;details:SaleDetails|null};
 export type MailFolder={id:number;name:string};
 export type LibraryTemplate={id:number;name:string;folder_id:number|null;course_id:number|null;subject:string;body:string;active:boolean};
 export const leadSources:Record<string,string>={manual:'Carga manual',web_pre_registration:'Preinscripción web',web:'Sitio web',whatsapp:'WhatsApp',meta:'Meta (Facebook / Instagram)',instagram:'Instagram',facebook:'Facebook',google:'Google',referral:'Referido',event:'Evento',csv:'Importación CSV',other:'Otro'};

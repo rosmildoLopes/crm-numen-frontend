@@ -4,4 +4,4 @@ export type Enrollment={id:number;lead_id:number;lead_name:string;sequence_id:nu
 export type Preference={email:string;consent:string;blocked:boolean;source:string;evidence:string;updated_at:string|null;history:{id:number;consent:string;blocked:boolean;source:string;created_at:string}[]};
 export const sequenceStates:Record<string,string>={draft:'Borrador',active:'Activa',paused:'Pausada'};
 export const enrollmentStates:Record<string,string>={active:'En curso',stopped:'Detenida',completed:'Completada'};
-export const mailStates:Record<string,string>={queued:'En cola',sending:'Enviando',sent:'Aceptado por SMTP',failed:'Fallido',review:'Revisar entrega',cancelled:'Cancelado'};
+export const mailStates:Record<string,string>={completed:'Procesado',queued:'En cola',sending:'Enviando',sent:'Aceptado por SMTP',failed:'Fallido',review:'Revisar entrega',cancelled:'Cancelado'};
