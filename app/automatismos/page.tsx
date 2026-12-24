@@ -3,6 +3,7 @@ import {FormEvent,useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {request,Lead} from '@/lib/api';
 import LeadSelect from '@/components/LeadSelect';
+import FreeAutomationPanel from '@/components/FreeAutomationPanel';
 type Status={rules_available:boolean;ai_available:boolean;daily_call_limit:number};
 type Result={summary:string;suggested_reply:string;next_action:string;needs_human:boolean};
 type Plan={id:number;lead_id:number;mode:string;status:string;result:Partial<Result>;error:string;task_id:number|null};
@@ -22,6 +23,7 @@ export default function Workflows(){
  })}
  return <section><h1 className="text-3xl font-bold mb-2">Automatismos comerciales</h1><p className="text-slate-500 mb-6">Prepará el seguimiento de una consulta y aplicá sus acciones internas en un solo paso.</p>
  {error&&<p role="alert" className="text-red-700 mb-4">{error}</p>}{info&&<p role="status" className="text-indigo-700 mb-4">{info}</p>}
+ <FreeAutomationPanel/>
  <div className="card mb-6 space-y-3"><p><strong>Primer flujo: consulta → plan → tarea y aviso.</strong> Al aprobar un plan, se guarda una nota con el resumen y el borrador, se crea o reutiliza una tarea pendiente y se notifica al responsable.</p>
  <p>{status?.ai_available?'IA disponible. Cada análisis utiliza la cuota diaria existente.':status?'IA pendiente de configuración. La preparación por reglas ya está disponible y no utiliza un modelo de IA.':'Comprobando disponibilidad…'}</p>
  <p className="text-sm text-slate-500">Los borradores quedan sin enviar. Los pagos y las inscripciones se gestionan desde Ventas. Si no hay asesor asignado, la tarea queda a tu cargo.</p>
