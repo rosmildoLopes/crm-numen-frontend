@@ -10,7 +10,7 @@ export async function request<T>(path:string,options:RequestInit={}):Promise<T>{
  let res:Response;
  try{res=await fetch(`${API}${path}`,{...options,headers,cache:'no-store'});}catch{throw Error('No pudimos conectar con el servidor. Revisá tu conexión y volvé a intentar.');}
  if(res.status===401&&typeof window!=='undefined'&&!path.includes('/auth/login')){sessionStorage.removeItem('numen_token');window.location.href='/login';throw Error('Sesión vencida');}
- if(!res.ok){const error=await res.json().catch(()=>({detail:'Error inesperado'}));throw Error(typeof error.detail==='string'?error.detail:JSON.stringify(error.detail));}
+ if(!res.ok){const error=await res.json().catch(()=>({detail:'Error inesperado'}));const detail=error.detail;throw Error(typeof detail==='string'?detail:Array.isArray(detail)?detail.map((x:{msg?:string})=>String(x.msg||'Revisar los datos del formulario').replace(/^Value error, /,'')).join(' · '):'No se pudo completar la operación.');}
  return res.json() as Promise<T>;
 }
 
@@ -22,7 +22,7 @@ export type Contact={id:number;actor_id:number;channel:string;outcome:string;det
 
 export type Cohort={id:number;course_id:number;name:string;schedule:string;starts_on:string|null;active:boolean};
 export type SaleDetails={document_number:string|null;enrollment_email:string|null;has_registration_fee:boolean|null;registration_fee:string|null;payment_method:'debit'|'credit'|'transfer'|null;installments:3|6|12|null;cohort_id:number|null;cohort_name:string;enrolled_on:string|null};
-export type CampusEnrollment={status:string;email:string;campus_course_id:number|null;attempts:number;error:string;campus_user_id:number|null;campus_enrollment_id:number|null;student_created:boolean;synced_at:string|null};
+export type CampusEnrollment={status:string;email:string;campus_course_id:number|null;attempts:number;error:string;campus_user_id:number|null;campus_enrollment_id:number|null;student_created:boolean;synced_at:string|null;next_attempt_at:string;verification:{status:string;error:string;course_title:string;campus_cohort_name:string;campus_cohort_id:number|null;verified_at:string|null;next_attempt_at:string}|null};
 export type Sale={campus_enrollment:CampusEnrollment|null;currency:string;id:number;lead_id:number;course_id:number;amount:string;payment_reference:string;status:string;details:SaleDetails|null};
 export type MailFolder={id:number;name:string};
 export type LibraryTemplate={id:number;name:string;folder_id:number|null;course_id:number|null;subject:string;body:string;active:boolean};

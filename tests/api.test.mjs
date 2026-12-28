@@ -30,3 +30,8 @@ test('wrong credentials do not redirect or clear an unrelated token',async()=>{
  await assert.rejects(()=>client.request('/api/auth/login'),/Credenciales inválidas/);
  assert.equal(window.location.href,'');
 });
+
+test('form validation shows a human message without the submitted personal data',async()=>{
+ const client=api(async()=>({status:422,ok:false,json:async()=>({detail:[{msg:'Value error, La matrícula no puede superar el importe total registrado',input:{email:'private@example.com',document:'11111111'}}]})}));
+ await assert.rejects(()=>client.request('/api/sales'),error=>error.message==='La matrícula no puede superar el importe total registrado');
+});
